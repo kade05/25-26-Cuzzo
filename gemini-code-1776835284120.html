@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STT Cuzzo | Winter 2025–26</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root {
+  --black: #0a0a0f;
+  --dark: #111118;
+  --card: #16161f;
+  --card2: #1a1a24;
+  --border: #22222e;
+  --border2: #2a2a3a;
+  --gold: #f5c842;
+  --gold2: #e6a800;
+  --gold3: rgba(245,200,66,0.12);
+  --white: #f0eff8;
+  --muted: #6b6b80;
+  --muted2: #9090a8;
+  --green: #2ecc71;
+  --red: #e74c3c;
+  --blue: #5dade2;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.5;overflow-x:hidden;}
+
+/* PROGRESS BAR */
+#progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold2),var(--gold));z-index:200;transition:width 0.1s linear;width:0%;}
+
+/* NAV */
+nav{position:fixed;top:2px;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:62px;background:rgba(10,10,15,0.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--gold);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:var(--muted);font-size:12px;font-weight:500;text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--white);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);transition:all 0.3s;}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(10,10,15,0.98);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);z-index:99;padding:20px 24px;flex-direction:column;gap:16px;}
+.mobile-menu a{color:var(--muted);font-size:14px;font-weight:500;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;padding:8px 0;border-bottom:1px solid var(--border);}
+.mobile-menu a:hover{color:var(--white);}
+.mobile-menu.open{display:flex;}
+
+/* HERO */
+.hero{padding:160px 40px 80px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,8vw,100px);line-height:0.95;letter-spacing:2px;}
+.hero-title span{color:var(--gold);}
+.hero-sub{margin-top:20px;color:var(--muted);font-size:14px;}
+.record-block{display:flex;align-items:center;gap:24px;margin-top:36px;}
+.record-num{font-family:'Bebas Neue',sans-serif;font-size:80px;line-height:1;letter-spacing:1px;}
+.record-num.wins{color:var(--green);}
+.record-num.losses{color:var(--red);}
+.record-div{font-size:48px;color:var(--border);}
+.record-label{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;}
+.streak-badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(231,76,60,0.12);border:1px solid rgba(231,76,60,0.3);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--red);font-weight:500;}
+.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.stat-pill{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color 0.2s,transform 0.2s;}
+.stat-pill:hover{border-color:var(--gold2);transform:translateY(-2px);}
+.stat-pill .val{font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--gold);line-height:1;}
+.stat-pill .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;}
+
+/* LAST GAME RECAP */
+.recap-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px 32px;margin-top:40px;position:relative;overflow:hidden;}
+.recap-box::before{content:'LAST GAME';position:absolute;top:14px;right:20px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;}
+.recap-score{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1;margin-bottom:6px;}
+.recap-score .loss-score{color:var(--red);}
+.recap-opp{font-size:13px;color:var(--muted);margin-bottom:16px;}
+.recap-performers{display:flex;gap:20px;flex-wrap:wrap;}
+.recap-performer{background:var(--dark);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:12px;}
+.recap-performer .rp-name{font-weight:600;margin-bottom:2px;}
+.recap-performer .rp-stat{color:var(--gold);font-family:'DM Mono',monospace;font-size:11px;}
+
+/* SECTIONS */
+section{max-width:1200px;margin:0 auto;padding:80px 40px;}
+.section-header{display:flex;align-items:baseline;gap:16px;margin-bottom:40px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:1px;}
+.section-tag{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;}
+.divider{border:none;border-top:1px solid var(--border);max-width:1200px;margin:0 auto;}
+
+/* NEXT GAME COUNTDOWN */
+.countdown-bar{background:linear-gradient(135deg,#16161f,#1a1808);border:1px solid var(--gold2);border-radius:12px;padding:20px 28px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.countdown-label{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:0.15em;font-family:'DM Mono',monospace;}
+.countdown-opp{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;margin-top:2px;}
+
+/* SCHEDULE */
+.schedule-grid{display:grid;gap:8px;}
+.game-row{display:grid;grid-template-columns:110px 1fr auto auto;align-items:center;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 20px;transition:border-color 0.2s,background 0.2s;cursor:pointer;}
+.game-row:hover{border-color:var(--border2);background:var(--card2);}
+.game-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);}
+.game-opp{font-weight:500;font-size:14px;}
+.game-score{font-family:'DM Mono',monospace;font-size:14px;font-weight:500;}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.05em;}
+.badge-w{background:rgba(46,204,113,0.15);color:var(--green);}
+.badge-l{background:rgba(231,76,60,0.15);color:var(--red);}
+
+/* GAME LOG MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--dark);border:1px solid var(--border);border-radius:16px;width:100%;max-width:720px;max-height:85vh;overflow-y:auto;}
+.modal-header{padding:24px 28px 16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;position:sticky;top:0;background:var(--dark);z-index:2;}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;}
+.modal-sub{font-size:12px;color:var(--muted);margin-top:2px;font-family:'DM Mono',monospace;}
+.modal-close{background:none;border:1px solid var(--border);color:var(--muted);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:color 0.2s,border-color 0.2s;}
+.modal-close:hover{color:var(--white);border-color:var(--border2);}
+.modal-body{padding:20px 28px 28px;}
+.modal-score{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;margin-bottom:4px;}
+.modal-score .w{color:var(--green);}
+.modal-score .l{color:var(--red);}
+.modal-halves{font-size:12px;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:20px;}
+.modal-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin-top:16px;}
+.modal-table{width:100%;border-collapse:collapse;font-size:12px;}
+.modal-table thead tr{background:#0e0e16;border-bottom:1px solid var(--border);}
+.modal-table thead th{padding:10px 12px;text-align:center;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap;}
+.modal-table thead th:first-child{text-align:left;padding-left:16px;}
+.modal-table tbody tr{border-bottom:1px solid var(--border);}
+.modal-table tbody tr:last-child{border-bottom:none;}
+.modal-table tbody tr:hover{background:rgba(255,255,255,0.02);}
+.modal-table td{padding:10px 12px;text-align:center;font-family:'DM Mono',monospace;}
+.modal-table td:first-child{text-align:left;padding-left:16px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:13px;}
+.potg-row{background:rgba(245,200,66,0.06) !important;}
+.potg-row td:first-child::after{content:' ★';color:var(--gold);}
+
+/* LEADERS */
+.leaders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;}
+.leader-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden;transition:transform 0.2s,border-color 0.2s;}
+.leader-card:hover{transform:translateY(-3px);border-color:var(--gold2);}
+.leader-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.leader-stat-name{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:12px;}
+.leader-name{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.5px;line-height:1;}
+.leader-value{font-family:'DM Mono',monospace;font-size:20px;color:var(--gold);margin-top:5px;}
+.leader-runners{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.runner{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding:2px 0;}
+.runner span:last-child{font-family:'DM Mono',monospace;}
+
+/* CONTRIBUTION CHART */
+.contrib-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;}
+.contrib-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;}
+.contrib-title{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:20px;font-family:'DM Mono',monospace;}
+.contrib-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.contrib-name{font-size:12px;font-weight:500;width:64px;flex-shrink:0;}
+.contrib-bar-wrap{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.contrib-bar{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold2),var(--gold));}
+.contrib-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);width:36px;text-align:right;flex-shrink:0;}
+
+/* SHOOTING BREAKDOWN */
+.shooting-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+.shoot-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.shoot-name{font-weight:600;font-size:15px;margin-bottom:14px;}
+.shoot-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.shoot-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;}
+.shoot-bar-wrap{width:80px;height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin:0 8px;}
+.shoot-bar-2pt{background:#5dade2;}
+.shoot-bar-3pt{background:var(--gold);}
+.shoot-bar-ft{background:var(--green);}
+.shoot-val{font-family:'DM Mono',monospace;font-size:11px;width:30px;text-align:right;}
+.shoot-pts-total{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:12px;}
+.shoot-pts-total span:last-child{font-family:'DM Mono',monospace;color:var(--gold);}
+
+/* HEAD TO HEAD */
+.h2h-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.h2h-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color 0.2s;}
+.h2h-card:hover{border-color:var(--border2);}
+.h2h-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.h2h-opp{font-weight:600;font-size:15px;}
+.h2h-date{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;}
+.h2h-score{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;margin-bottom:2px;}
+.h2h-score .w{color:var(--green);}
+.h2h-score .l{color:var(--red);}
+.h2h-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+.h2h-stat{text-align:center;}
+.h2h-stat-val{font-family:'DM Mono',monospace;font-size:16px;color:var(--white);}
+.h2h-stat-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px;}
+.h2h-top{margin-top:10px;font-size:11px;color:var(--muted);}
+.h2h-top span{color:var(--gold);}
+
+/* POTG */
+.potg-section{background:var(--card);border:1px solid var(--gold2);border-radius:14px;padding:28px;margin-bottom:24px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden;}
+.potg-section::before{content:'★ PLAYER OF THE GAME';position:absolute;top:14px;right:20px;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;}
+.potg-game{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:4px;}
+.potg-name{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1;letter-spacing:1px;color:var(--gold);}
+.potg-desc{font-size:13px;color:var(--muted2);margin-top:6px;}
+.potg-stats{display:flex;gap:20px;}
+.potg-stat{text-align:center;}
+.potg-stat-val{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--white);line-height:1;}
+.potg-stat-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;}
+.potg-list{display:grid;gap:10px;}
+
+/* AWARDS */
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.award-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;position:relative;overflow:hidden;transition:transform 0.2s,border-color 0.2s;}
+.award-card:hover{transform:translateY(-2px);border-color:var(--gold2);}
+.award-icon{font-size:28px;margin-bottom:12px;}
+.award-title{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:8px;}
+.award-winner{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:0.5px;color:var(--gold);}
+.award-reason{font-size:12px;color:var(--muted2);margin-top:6px;}
+
+/* STATS TABLE */
+.table-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap;}
+.search-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:13px;color:var(--white);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;min-width:200px;}
+.search-box::placeholder{color:var(--muted);}
+.search-box:focus{border-color:var(--gold2);}
+.tabs{display:flex;gap:4px;background:var(--dark);border:1px solid var(--border);border-radius:10px;padding:4px;width:fit-content;}
+.tab{padding:7px 18px;border-radius:7px;font-size:12px;font-weight:500;letter-spacing:0.05em;cursor:pointer;transition:all 0.2s;color:var(--muted);border:none;background:none;font-family:'DM Sans',sans-serif;}
+.tab.active{background:var(--card);color:var(--white);}
+.tab:hover:not(.active){color:var(--white);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:#0e0e16;border-bottom:1px solid var(--border);}
+thead th{padding:13px 14px;text-align:center;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:500;cursor:pointer;white-space:nowrap;transition:color 0.2s;user-select:none;}
+thead th:hover{color:var(--gold);}
+thead th:first-child{text-align:left;padding-left:20px;}
+thead th.sort-asc::after{content:' ↑';color:var(--gold);}
+thead th.sort-desc::after{content:' ↓';color:var(--gold);}
+thead th.sort-asc,thead th.sort-desc{color:var(--gold);}
+tbody tr{border-bottom:1px solid var(--border);transition:background 0.15s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:rgba(255,255,255,0.03);}
+td{padding:12px 14px;text-align:center;font-family:'DM Mono',monospace;font-size:13px;}
+td:first-child{text-align:left;padding-left:20px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:14px;}
+td.gp{color:var(--muted);font-size:12px;}
+.highlight{color:var(--gold);}
+
+/* PLAYER CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:14px;}
+.player-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 18px;text-align:center;position:relative;overflow:hidden;transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s;cursor:pointer;}
+.player-card:hover{transform:translateY(-4px);border-color:var(--gold2);box-shadow:0 12px 40px rgba(245,200,66,0.08);}
+.player-number{position:absolute;top:12px;right:14px;font-family:'Bebas Neue',sans-serif;font-size:44px;color:rgba(255,255,255,0.04);line-height:1;}
+.player-avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),#8b6914);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--black);margin:0 auto 12px;}
+.player-card-name{font-weight:600;font-size:15px;margin-bottom:2px;}
+.player-card-pos{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;}
+.player-card-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border-top:1px solid var(--border);padding-top:12px;}
+.pcs-val{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--white);line-height:1;}
+.pcs-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px;}
+.ts-bar-wrap{margin-top:10px;height:3px;background:var(--border);border-radius:2px;}
+.ts-bar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold2),var(--gold));}
+.ts-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;}
+.rating-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-family:'DM Mono',monospace;font-size:10px;font-weight:600;margin-bottom:10px;}
+.rating-elite{background:rgba(245,200,66,0.2);color:var(--gold);}
+.rating-good{background:rgba(46,204,113,0.15);color:#2ecc71;}
+.rating-avg{background:rgba(52,152,219,0.15);color:#5dade2;}
+.rating-dev{background:rgba(150,150,180,0.15);color:var(--muted);}
+.share-btn{margin-top:12px;width:100%;background:none;border:1px solid var(--border);color:var(--muted);border-radius:7px;padding:6px;font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.share-btn:hover{border-color:var(--gold2);color:var(--gold);}
+
+/* PLAYER STAT CARD (for PNG) */
+#stat-card-render{position:fixed;left:-9999px;top:0;width:400px;background:#16161f;border:1px solid #22222e;border-radius:16px;padding:32px;font-family:'DM Sans',sans-serif;}
+.sc-team{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;color:#f5c842;margin-bottom:20px;}
+.sc-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#e6a800,#8b6914);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:26px;color:#0a0a0f;margin-bottom:14px;}
+.sc-name{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1;letter-spacing:1px;color:#f0eff8;}
+.sc-pos{font-size:11px;color:#6b6b80;text-transform:uppercase;letter-spacing:0.15em;margin-top:4px;margin-bottom:20px;}
+.sc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+.sc-stat{background:#111118;border-radius:8px;padding:12px;text-align:center;}
+.sc-val{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#f5c842;line-height:1;}
+.sc-lbl{font-size:9px;color:#6b6b80;text-transform:uppercase;letter-spacing:0.12em;margin-top:3px;}
+.sc-bar-section{margin-bottom:8px;}
+.sc-bar-label{display:flex;justify-content:space-between;font-size:11px;color:#6b6b80;margin-bottom:4px;}
+.sc-bar-track{height:4px;background:#22222e;border-radius:2px;}
+.sc-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#e6a800,#f5c842);}
+.sc-footer{font-size:10px;color:#6b6b80;text-align:center;margin-top:16px;font-family:'DM Mono',monospace;letter-spacing:0.1em;}
+
+/* PER SECTION */
+.per-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.per-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;transition:border-color 0.2s;}
+.per-card:hover{border-color:var(--border2);}
+.per-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;}
+.per-name{font-weight:600;font-size:16px;}
+.per-score{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;}
+.per-score-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-family:'DM Mono',monospace;}
+.per-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.per-item{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:1px solid var(--border);}
+.per-item span:last-child{font-family:'DM Mono',monospace;color:var(--muted2);}
+.per-bar{margin-top:12px;height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+.per-bar-fill{height:100%;border-radius:3px;}
+.per-bar-elite{background:linear-gradient(90deg,var(--gold2),var(--gold));}
+.per-bar-good{background:linear-gradient(90deg,#27ae60,var(--green));}
+.per-bar-avg{background:linear-gradient(90deg,#2980b9,var(--blue));}
+.per-bar-dev{background:linear-gradient(90deg,#555,#777);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;color:var(--muted);font-size:12px;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);letter-spacing:2px;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{opacity:0;animation:fadeUp 0.45s ease forwards;}
+.fade-up:nth-child(1){animation-delay:0.05s;}
+.fade-up:nth-child(2){animation-delay:0.1s;}
+.fade-up:nth-child(3){animation-delay:0.15s;}
+.fade-up:nth-child(4){animation-delay:0.2s;}
+.fade-up:nth-child(5){animation-delay:0.25s;}
+.fade-up:nth-child(6){animation-delay:0.3s;}
+.fade-up:nth-child(7){animation-delay:0.35s;}
+.fade-up:nth-child(n+8){animation-delay:0.4s;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .contrib-grid{grid-template-columns:1fr;}
+  .hero{grid-template-columns:1fr;padding:120px 20px 60px;gap:36px;}
+  section{padding:60px 20px;}
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  footer{flex-direction:column;gap:10px;padding:24px 20px;}
+  .game-row{grid-template-columns:1fr auto auto;}
+  .game-date{display:none;}
+  .potg-section{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .hero-right{grid-template-columns:1fr 1fr;}
+  .cards-grid{grid-template-columns:1fr 1fr;}
+  .awards-grid{grid-template-columns:1fr 1fr;}
+  .h2h-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <div class="nav-logo">STT CUZZO</div>
+  <ul class="nav-links">
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#leaders">Leaders</a></li>
+    <li><a href="#contributions">Breakdown</a></li>
+    <li><a href="#h2h">H2H</a></li>
+    <li><a href="#potg">POTG</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#stats">Stats</a></li>
+    <li><a href="#roster">Roster</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#schedule" onclick="closeMenu()">Schedule</a>
+  <a href="#leaders" onclick="closeMenu()">Leaders</a>
+  <a href="#contributions" onclick="closeMenu()">Breakdown</a>
+  <a href="#h2h" onclick="closeMenu()">Head to Head</a>
+  <a href="#potg" onclick="closeMenu()">Player of Game</a>
+  <a href="#awards" onclick="closeMenu()">Awards</a>
+  <a href="#stats" onclick="closeMenu()">Stats</a>
+  <a href="#roster" onclick="closeMenu()">Roster</a>
+</div>
+
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">Lidcombe, NSW · Winter 2025–26</div>
+    <h1 class="hero-title">STT<br><span>CUZZO</span></h1>
+    <p class="hero-sub">12 games played · Social basketball</p>
+    <div class="record-block">
+      <div>
+        <div class="record-num wins">7</div>
+        <div class="record-label">Wins</div>
+      </div>
+      <div class="record-div">–</div>
+      <div>
+        <div class="record-num losses">5</div>
+        <div class="record-label">Losses</div>
+      </div>
+    </div>
+    <div class="streak-badge">🔥 Current: 2-game losing streak · Longest win streak: 4</div>
+  </div>
+  <div>
+    <div class="hero-right">
+      <div class="stat-pill fade-up"><div class="val">46.3</div><div class="lbl">PPG</div></div>
+      <div class="stat-pill fade-up"><div class="val">37.1</div><div class="lbl">RPG</div></div>
+      <div class="stat-pill fade-up"><div class="val">15.3</div><div class="lbl">APG</div></div>
+      <div class="stat-pill fade-up"><div class="val">35%</div><div class="lbl">FG%</div></div>
+      <div class="stat-pill fade-up"><div class="val">41%</div><div class="lbl">TS%</div></div>
+      <div class="stat-pill fade-up"><div class="val">6.6</div><div class="lbl">SPG</div></div>
+    </div>
+    <div class="recap-box" style="margin-top:16px;">
+      <div class="recap-score"><span class="loss-score">39</span> – 42</div>
+      <div class="recap-opp">L vs QDWP (Semi-Final) · Apr 16, 2026</div>
+      <div class="recap-performers">
+        <div class="recap-performer"><div class="rp-name">No box score recorded</div><div class="rp-stat">Final: STT Cuzzo 39 – QDWP 42</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section id="schedule">
+  <div class="section-header">
+    <h2 class="section-title">Schedule</h2>
+    <span class="section-tag">2025–26 Season · Click for box score</span>
+  </div>
+
+  <div class="countdown-bar" style="border-color:var(--border);background:var(--card);">
+    <div>
+      <div class="countdown-label">Season Concluded</div>
+      <div class="countdown-opp">Winter 2025–26</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px;font-family:'DM Mono',monospace;">Finished in Semi-Finals</div>
+    </div>
+  </div>
+
+  <div class="schedule-grid">
+    <div class="game-row fade-up" onclick="openModal('g1')"><span class="game-date">Thu Dec 4</span><span class="game-opp">Brickhaus</span><span class="game-score">56 – 37</span><span class="badge badge-w">W</span></div>
+    <div class="game-row fade-up" onclick="openModal('g2')"><span class="game-date">Thu Dec 11</span><span class="game-opp">BCV</span><span class="game-score">59 – 52</span><span class="badge badge-w">W</span></div>
+    <div class="game-row fade-up" onclick="openModal('g3')"><span class="game-date">Thu Jan 29</span><span class="game-opp">Tingus Pingus 1.0</span><span class="game-score">41 – 45</span><span class="badge badge-l">L</span></div>
+    <div class="game-row fade-up" onclick="openModal('g4')"><span class="game-date">Thu Feb 5</span><span class="game-opp">Nebula PC</span><span class="game-score">32 – 23</span><span class="badge badge-w">W</span></div>
+    <div class="game-row fade-up" onclick="openModal('g5')"><span class="game-date">Thu Feb 12</span><span class="game-opp">Trial Team 4</span><span class="game-score">36 – 34</span><span class="badge badge-w">W</span></div>
+    <div class="game-row fade-up" onclick="openModal('g6')"><span class="game-date">Thu Feb 19</span><span class="game-opp">Gracepoint</span><span class="game-score">43 – 20</span><span class="badge badge-w">W</span></div>
+    <div class="game-row fade-up" onclick="openModal('g7')"><span class="game-date">Thu Feb 26</span><span class="game-opp">QDWP</span><span class="game-score">76 – 33</span><span class="badge badge-w">W</span></div>
+    <div class="game-row fade-up" onclick="openModal('g8')"><span class="game-date">Thu Mar 12</span><span class="game-opp">Bits n Pieces</span><span class="game-score">41 – 51</span><span class="badge badge-l">L</span></div>
+    <div class="game-row fade-up" onclick="openModal('g9')"><span class="game-date">Thu Mar 19</span><span class="game-opp">Brickhaus <span style="font-size:11px;color:var(--muted)">· PCYC Auburn</span></span><span class="game-score">33 – 45</span><span class="badge badge-l">L</span></div>
+    <div class="game-row fade-up" onclick="openModal('g10')"><span class="game-date">Thu Mar 26</span><span class="game-opp">Back Court Violators <span style="font-size:11px;color:var(--muted)">· Cumberland Uni</span></span><span class="game-score">62 – 20</span><span class="badge badge-w">W</span></div>
+    <div class="game-row fade-up" onclick="openModal('g11')"><span class="game-date">Thu Apr 9</span><span class="game-opp">Trial Team 4 <span style="font-size:11px;color:var(--muted)">· PCYC Auburn</span></span><span class="game-score">37 – 49</span><span class="badge badge-l">L</span></div>
+    <div class="game-row fade-up" onclick="openModal('g12')"><span class="game-date">Thu Apr 16</span><span class="game-opp">QDWP (Semi-Final) <span style="font-size:11px;color:var(--muted)">· Cumberland Uni</span></span><span class="game-score">39 – 42</span><span class="badge badge-l">L</span></div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-sub" id="modal-sub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-score" id="modal-score"></div>
+      <div class="modal-halves" id="modal-halves"></div>
+      <div class="modal-table-wrap">
+        <table class="modal-table">
+          <thead><tr>
+            <th>Player</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG</th><th>3PT</th><th>FT</th><th>TO</th><th>+/-</th>
+          </tr></thead>
+          <tbody id="modal-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section id="leaders">
+  <div class="section-header">
+    <h2 class="section-title">Leaders</h2>
+    <span class="section-tag">Season</span>
+  </div>
+  <div class="leaders-grid">
+    <div class="leader-card fade-up">
+      <div class="leader-stat-name">🏀 Points Per Game</div>
+      <div class="leader-name">Andrew</div><div class="leader-value">15.0</div>
+      <div class="leader-runners"><div class="runner"><span>Jayden</span><span>10.8</span></div><div class="runner"><span>Ryan</span><span>9.4</span></div><div class="runner"><span>Patrick</span><span>9.0</span></div></div>
+    </div>
+    <div class="leader-card fade-up">
+      <div class="leader-stat-name">🔁 Rebounds Per Game</div>
+      <div class="leader-name">Kade</div><div class="leader-value">12.4</div>
+      <div class="leader-runners"><div class="runner"><span>Sunny</span><span>8.5</span></div><div class="runner"><span>Ryan</span><span>6.4</span></div><div class="runner"><span>Max</span><span>6.0 (1gp)</span></div></div>
+    </div>
+    <div class="leader-card fade-up">
+      <div class="leader-stat-name">🎯 Assists Per Game</div>
+      <div class="leader-name">Sunny</div><div class="leader-value">5.0</div>
+      <div class="leader-runners"><div class="runner"><span>Andrew</span><span>3.0</span></div><div class="runner"><span>Kade</span><span>3.0</span></div><div class="runner"><span>James</span><span>3.0 (1gp)</span></div></div>
+    </div>
+    <div class="leader-card fade-up">
+      <div class="leader-stat-name">🛡 Steals Per Game</div>
+      <div class="leader-name">Vasanth</div><div class="leader-value">2.2</div>
+      <div class="leader-runners"><div class="runner"><span>Zach</span><span>2.0 (1gp)</span></div><div class="runner"><span>James</span><span>3.0 (1gp)</span></div><div class="runner"><span>Jayden</span><span>1.4</span></div></div>
+    </div>
+    <div class="leader-card fade-up">
+      <div class="leader-stat-name">🚫 Blocks Per Game</div>
+      <div class="leader-name">Kade</div><div class="leader-value">1.9</div>
+      <div class="leader-runners"><div class="runner"><span>Ryan</span><span>0.6</span></div><div class="runner"><span>Vasanth</span><span>0.2</span></div><div class="runner"><span>Sunny</span><span>0.1</span></div></div>
+    </div>
+    <div class="leader-card fade-up">
+      <div class="leader-stat-name">⚡ True Shooting %</div>
+      <div class="leader-name">Zach</div><div class="leader-value">61%</div>
+      <div class="leader-runners"><div class="runner"><span>Max</span><span>57% (1gp)</span></div><div class="runner"><span>Andrew</span><span>49%</span></div><div class="runner"><span>Ryan</span><span>47%</span></div></div>
+    </div>
+    <div class="leader-card fade-up">
+      <div class="leader-stat-name">📊 Usage Rate</div>
+      <div class="leader-name">Andrew</div><div class="leader-value">21.7%</div>
+      <div class="leader-runners"><div class="runner"><span>Patrick</span><span>19.5%</span></div><div class="runner"><span>Sunny</span><span>16.3%</span></div><div class="runner"><span>Jayden</span><span>16.3%</span></div></div>
+    </div>
+    <div class="leader-card fade-up">
+      <div class="leader-stat-name">🤝 AST/TO Ratio</div>
+      <div class="leader-name">Kade</div><div class="leader-value">3.0</div>
+      <div class="leader-runners"><div class="runner"><span>Bryce</span><span>2.5</span></div><div class="runner"><span>Andrew</span><span>2.0</span></div><div class="runner"><span>Sunny</span><span>1.7</span></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="contributions">
+  <div class="section-header">
+    <h2 class="section-title">Team Contributions</h2>
+    <span class="section-tag">% of season totals</span>
+  </div>
+  <div class="contrib-grid">
+    <div class="contrib-card">
+      <div class="contrib-title">🏀 Points (384 total)</div>
+      <div class="contrib-bar-row"><span class="contrib-name">Andrew</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:23.4%"></div></div><span class="contrib-pct">23.4%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Patrick</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:18.8%"></div></div><span class="contrib-pct">18.8%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Jayden</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:14.1%"></div></div><span class="contrib-pct">14.1%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Ryan</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:12.2%"></div></div><span class="contrib-pct">12.2%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Sunny</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:10.4%"></div></div><span class="contrib-pct">10.4%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Kade</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:7.3%"></div></div><span class="contrib-pct">7.3%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Others</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:13.8%"></div></div><span class="contrib-pct">13.8%</span></div>
+    </div>
+    <div class="contrib-card">
+      <div class="contrib-title">🔁 Rebounds (297 total)</div>
+      <div class="contrib-bar-row"><span class="contrib-name">Kade</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:29.3%"></div></div><span class="contrib-pct">29.3%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Sunny</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:22.9%"></div></div><span class="contrib-pct">22.9%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Ryan</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:10.8%"></div></div><span class="contrib-pct">10.8%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Bryce</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:8.1%"></div></div><span class="contrib-pct">8.1%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Andrew</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:9.8%"></div></div><span class="contrib-pct">9.8%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Vasanth</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:6.7%"></div></div><span class="contrib-pct">6.7%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Others</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:13.4%"></div></div><span class="contrib-pct">13.4%</span></div>
+    </div>
+    <div class="contrib-card">
+      <div class="contrib-title">🎯 Assists (122 total)</div>
+      <div class="contrib-bar-row"><span class="contrib-name">Sunny</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:32.8%"></div></div><span class="contrib-pct">32.8%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Andrew</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:14.8%"></div></div><span class="contrib-pct">14.8%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Kade</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:17.2%"></div></div><span class="contrib-pct">17.2%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Bryce</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:8.2%"></div></div><span class="contrib-pct">8.2%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Jayden</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:9.0%"></div></div><span class="contrib-pct">9.0%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Patrick</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:4.9%"></div></div><span class="contrib-pct">4.9%</span></div>
+      <div class="contrib-bar-row"><span class="contrib-name">Others</span><div class="contrib-bar-wrap"><div class="contrib-bar" style="width:13.1%"></div></div><span class="contrib-pct">13.1%</span></div>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:48px;">
+    <h2 class="section-title" style="font-size:28px;">Shooting Breakdown</h2>
+    <span class="section-tag">2PT · 3PT · FT</span>
+  </div>
+  <div class="shooting-grid">
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">Andrew <span style="font-size:11px;color:var(--muted);font-weight:400;">90 pts</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:100%"></div></div><span class="shoot-val" style="color:#5dade2">40</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:100%"></div></div><span class="shoot-val" style="color:var(--gold)">45</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:13%"></div></div><span class="shoot-val" style="color:var(--green)">5</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>40%</span></div>
+    </div>
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">Jayden <span style="font-size:11px;color:var(--muted);font-weight:400;">54 pts</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:89%"></div></div><span class="shoot-val" style="color:#5dade2">24</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:100%"></div></div><span class="shoot-val" style="color:var(--gold)">27</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:11%"></div></div><span class="shoot-val" style="color:var(--green)">3</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>32%</span></div>
+    </div>
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">Patrick <span style="font-size:11px;color:var(--muted);font-weight:400;">72 pts</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:89%"></div></div><span class="shoot-val" style="color:#5dade2">32</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:100%"></div></div><span class="shoot-val" style="color:var(--gold)">36</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:11%"></div></div><span class="shoot-val" style="color:var(--green)">4</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>35%</span></div>
+    </div>
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">Ryan <span style="font-size:11px;color:var(--muted);font-weight:400;">47 pts</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:100%"></div></div><span class="shoot-val" style="color:#5dade2">24</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:88%"></div></div><span class="shoot-val" style="color:var(--gold)">21</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:8%"></div></div><span class="shoot-val" style="color:var(--green)">2</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>40%</span></div>
+    </div>
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">Sunny <span style="font-size:11px;color:var(--muted);font-weight:400;">40 pts</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:100%"></div></div><span class="shoot-val" style="color:#5dade2">30</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:10%"></div></div><span class="shoot-val" style="color:var(--gold)">3</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:23%"></div></div><span class="shoot-val" style="color:var(--green)">7</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>33%</span></div>
+    </div>
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">Kade <span style="font-size:11px;color:var(--muted);font-weight:400;">28 pts</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:80%"></div></div><span class="shoot-val" style="color:#5dade2">12</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:100%"></div></div><span class="shoot-val" style="color:var(--gold)">15</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:7%"></div></div><span class="shoot-val" style="color:var(--green)">1</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>34%</span></div>
+    </div>
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">Vasanth <span style="font-size:11px;color:var(--muted);font-weight:400;">14 pts</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:100%"></div></div><span class="shoot-val" style="color:#5dade2">10</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:30%"></div></div><span class="shoot-val" style="color:var(--gold)">3</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:10%"></div></div><span class="shoot-val" style="color:var(--green)">1</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>21%</span></div>
+    </div>
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">Zach <span style="font-size:11px;color:var(--muted);font-weight:400;">22 pts (1gp)</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:100%"></div></div><span class="shoot-val" style="color:#5dade2">16</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:38%"></div></div><span class="shoot-val" style="color:var(--gold)">6</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:0%"></div></div><span class="shoot-val" style="color:var(--green)">0</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>56%</span></div>
+    </div>
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">Max <span style="font-size:11px;color:var(--muted);font-weight:400;">8 pts (1gp)</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:100%"></div></div><span class="shoot-val" style="color:#5dade2">8</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:0%"></div></div><span class="shoot-val" style="color:var(--gold)">0</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:0%"></div></div><span class="shoot-val" style="color:var(--green)">0</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>57%</span></div>
+    </div>
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">James <span style="font-size:11px;color:var(--muted);font-weight:400;">7 pts (1gp)</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:100%"></div></div><span class="shoot-val" style="color:#5dade2">6</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:0%"></div></div><span class="shoot-val" style="color:var(--gold)">0</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:17%"></div></div><span class="shoot-val" style="color:var(--green)">1</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>33%</span></div>
+    </div>
+    <div class="shoot-card fade-up">
+      <div class="shoot-name">Bryce <span style="font-size:11px;color:var(--muted);font-weight:400;">2 pts</span></div>
+      <div class="shoot-row"><span class="shoot-label">2PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-2pt" style="width:100%"></div></div><span class="shoot-val" style="color:#5dade2">2</span></div>
+      <div class="shoot-row"><span class="shoot-label">3PT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-3pt" style="width:0%"></div></div><span class="shoot-val" style="color:var(--gold)">0</span></div>
+      <div class="shoot-row"><span class="shoot-label">FT</span><div class="shoot-bar-wrap"><div class="shoot-bar shoot-bar-ft" style="width:0%"></div></div><span class="shoot-val" style="color:var(--green)">0</span></div>
+      <div class="shoot-pts-total"><span>FG%</span><span>6%</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="h2h">
+  <div class="section-header">
+    <h2 class="section-title">Head to Head</h2>
+    <span class="section-tag">vs Each Opponent</span>
+  </div>
+  <div class="h2h-grid">
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">Brickhaus</div><div class="h2h-date">Dec 4, 2025</div></div><span class="badge badge-w">W</span></div>
+      <div class="h2h-score"><span class="w">56</span> – 37</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">47</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">19</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">6</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top">Top scorer: <span>Andrew 22pts</span> · Top rebounder: <span>Kade 14reb</span></div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">BCV</div><div class="h2h-date">Dec 11, 2025</div></div><span class="badge badge-w">W</span></div>
+      <div class="h2h-score"><span class="w">59</span> – 52</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">36</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">20</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">9</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top">Top scorer: <span>Andrew 26pts</span> · Top rebounder: <span>Ryan 10reb</span></div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">Tingus Pingus 1.0</div><div class="h2h-date">Jan 29, 2026</div></div><span class="badge badge-l">L</span></div>
+      <div class="h2h-score"><span class="l">41</span> – 45</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">34</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">14</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">5</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top">Top scorer: <span>Jayden 14pts</span> · Top rebounder: <span>Kade 11reb</span></div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">Nebula PC</div><div class="h2h-date">Feb 5, 2026</div></div><span class="badge badge-w">W</span></div>
+      <div class="h2h-score"><span class="w">32</span> – 23</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">39</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">9</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">2</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top">Top scorer: <span>Ryan 10pts</span> · Top rebounder: <span>Kade 11reb</span></div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">Trial Team 4</div><div class="h2h-date">Feb 12, 2026</div></div><span class="badge badge-w">W</span></div>
+      <div class="h2h-score"><span class="w">36</span> – 34</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">28</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">10</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">13</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top">Top scorer: <span>Ryan 9pts</span> · Top rebounder: <span>Kade 14reb</span></div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">Gracepoint</div><div class="h2h-date">Feb 19, 2026</div></div><span class="badge badge-w">W</span></div>
+      <div class="h2h-score"><span class="w">43</span> – 20</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">32</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">15</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">5</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top">Top scorer: <span>Jayden 17pts</span> · Top rebounder: <span>Sunny 9reb</span></div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">QDWP</div><div class="h2h-date">Feb 26, 2026</div></div><span class="badge badge-w">W</span></div>
+      <div class="h2h-score"><span class="w">76</span> – 33</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">48</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">26</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">7</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top">Top scorer: <span>Patrick 20pts</span> · Top rebounder: <span>Kade 16reb</span></div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">Bits n Pieces</div><div class="h2h-date">Mar 12, 2026</div></div><span class="badge badge-l">L</span></div>
+      <div class="h2h-score"><span class="l">41</span> – 51</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">33</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">9</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">6</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top">Top scorer: <span>Andrew 14pts</span> · Top rebounder: <span>Kade 15reb</span></div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">Brickhaus</div><div class="h2h-date">Mar 19, 2026</div></div><span class="badge badge-l">L</span></div>
+      <div class="h2h-score"><span class="l">33</span> – 45</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top" style="color:var(--muted);font-style:italic;">No box score recorded</div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">Back Court Violators</div><div class="h2h-date">Mar 26, 2026</div></div><span class="badge badge-w">W</span></div>
+      <div class="h2h-score"><span class="w">62</span> – 20</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top" style="color:var(--muted);font-style:italic;">No box score recorded</div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">Trial Team 4</div><div class="h2h-date">Apr 9, 2026</div></div><span class="badge badge-l">L</span></div>
+      <div class="h2h-score"><span class="l">37</span> – 49</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top" style="color:var(--muted);font-style:italic;">No box score recorded</div>
+    </div>
+    <div class="h2h-card fade-up">
+      <div class="h2h-header"><div><div class="h2h-opp">QDWP (Semi-Final)</div><div class="h2h-date">Apr 16, 2026</div></div><span class="badge badge-l">L</span></div>
+      <div class="h2h-score"><span class="l">39</span> – 42</div>
+      <div class="h2h-stats">
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">REB</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">AST</div></div>
+        <div class="h2h-stat"><div class="h2h-stat-val">—</div><div class="h2h-stat-lbl">STL</div></div>
+      </div>
+      <div class="h2h-top" style="color:var(--muted);font-style:italic;">No box score recorded</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="potg">
+  <div class="section-header">
+    <h2 class="section-title">Player of the Game</h2>
+    <span class="section-tag">Each Round</span>
+  </div>
+  <div class="potg-list">
+    <div class="potg-section fade-up">
+      <div>
+        <div class="potg-game">Game 7 · vs QDWP · Feb 26</div>
+        <div class="potg-name">Patrick</div>
+        <div class="potg-desc">Career-best 20 points on 7/11 FG including 6/8 from three. Blowout performance.</div>
+      </div>
+      <div class="potg-stats">
+        <div class="potg-stat"><div class="potg-stat-val">20</div><div class="potg-stat-lbl">PTS</div></div>
+        <div class="potg-stat"><div class="potg-stat-val">7</div><div class="potg-stat-lbl">REB</div></div>
+        <div class="potg-stat"><div class="potg-stat-val">73%</div><div class="potg-stat-lbl">eFG%</div></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:4px;">G1 · Brickhaus</div><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);">Andrew</div><div style="font-size:12px;color:var(--muted2);">22 pts, 8 reb, 4 ast · +12</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);">22</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:4px;">G2 · BCV</div><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);">Andrew</div><div style="font-size:12px;color:var(--muted2);">26 pts, 4 reb, 4 ast · +13</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);">26</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:4px;">G3 · Tingus Pingus (L)</div><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);">Jayden</div><div style="font-size:12px;color:var(--muted2);">14 pts, 4 reb, 2 ast · +5</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);">14</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:4px;">G4 · Nebula PC</div><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);">Kade</div><div style="font-size:12px;color:var(--muted2);">2 pts, 11 reb, 2 stl, 3 blk · +15</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);">+15</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:4px;">G5 · Trial Team 4</div><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);">Sunny</div><div style="font-size:12px;color:var(--muted2);">6 pts, 1 reb, 2 ast, 4 stl · +6</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);">4 STL</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:4px;">G6 · Gracepoint</div><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);">Jayden</div><div style="font-size:12px;color:var(--muted2);">17 pts, 2 reb, 2 ast · +18</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);">17</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.1em;margin-bottom:4px;">G8 · Bits n Pieces (L)</div><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);">Kade</div><div style="font-size:12px;color:var(--muted2);">6 pts, 15 reb, 4 blk · -10</div></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--white);">15 REB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="awards">
+  <div class="section-header">
+    <h2 class="section-title">Season Awards</h2>
+    <span class="section-tag">Auto-calculated</span>
+  </div>
+  <div class="awards-grid">
+    <div class="award-card fade-up"><div class="award-icon">👑</div><div class="award-title">Top Scorer</div><div class="award-winner">Andrew</div><div class="award-reason">15.0 PPG on 49% TS% across 6 games</div></div>
+    <div class="award-card fade-up"><div class="award-icon">🏆</div><div class="award-title">MVP</div><div class="award-winner">Andrew</div><div class="award-reason">Leads team in scoring (90 pts), highest PER</div></div>
+    <div class="award-card fade-up"><div class="award-icon">🛡</div><div class="award-title">Best Defender</div><div class="award-winner">Vasanth</div><div class="award-reason">Most steals per game (2.2 SPG), 11 total steals</div></div>
+    <div class="award-card fade-up"><div class="award-icon">💪</div><div class="award-title">Rebounder</div><div class="award-winner">Kade</div><div class="award-reason">12.4 RPG, team-high 87 total rebounds</div></div>
+    <div class="award-card fade-up"><div class="award-icon">🎯</div><div class="award-title">Facilitator</div><div class="award-winner">Sunny</div><div class="award-reason">Team-high 40 assists, 5.0 APG all season</div></div>
+    <div class="award-card fade-up"><div class="award-icon">🚫</div><div class="award-title">Rim Protector</div><div class="award-winner">Kade</div><div class="award-reason">13 blocks, 1.9 BPG — by far the team leader</div></div>
+    <div class="award-card fade-up"><div class="award-icon">⚡</div><div class="award-title">Most Efficient</div><div class="award-winner">Zach</div><div class="award-reason">61% TS% in 1 appearance, 22 pts on 10/18 FG</div></div>
+    <div class="award-card fade-up"><div class="award-icon">🔒</div><div class="award-title">Ball Security</div><div class="award-winner">Kade</div><div class="award-reason">Best AST/TO ratio (3.0) among regular starters</div></div>
+    <div class="award-card fade-up"><div class="award-icon">🏀</div><div class="award-title">Iron Man</div><div class="award-winner">Patrick & Sunny</div><div class="award-reason">Both played all 8 games this season</div></div>
+    <div class="award-card fade-up"><div class="award-icon">🔥</div><div class="award-title">Breakout Game</div><div class="award-winner">Patrick</div><div class="award-reason">20 pts, 6/8 from three vs QDWP (career night)</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="per">
+  <div class="section-header">
+    <h2 class="section-title">Player Efficiency</h2>
+    <span class="section-tag">Composite Rating</span>
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:24px;">Calculated from: PPG (×1.5) + RPG + APG (×1.2) + SPG (×2) + BPG (×2) – TOPG (×1.5), normalised to 100.</div>
+  <div class="per-grid">
+    <div class="per-card fade-up"><div class="per-header"><div class="per-name">Andrew</div><div><div class="per-score" style="color:var(--gold)">100</div><div class="per-score-lbl">PER</div></div></div><div class="per-breakdown"><div class="per-item"><span>Scoring</span><span>22.5</span></div><div class="per-item"><span>Rebounding</span><span>4.8</span></div><div class="per-item"><span>Assists</span><span>3.6</span></div><div class="per-item"><span>Steals</span><span>0.4</span></div></div><div class="per-bar"><div class="per-bar-fill per-bar-elite" style="width:100%"></div></div></div>
+    <div class="per-card fade-up"><div class="per-header"><div class="per-name">Kade</div><div><div class="per-score" style="color:var(--gold)">92</div><div class="per-score-lbl">PER</div></div></div><div class="per-breakdown"><div class="per-item"><span>Scoring</span><span>6.0</span></div><div class="per-item"><span>Rebounding</span><span>12.4</span></div><div class="per-item"><span>Assists</span><span>3.6</span></div><div class="per-item"><span>Blocks</span><span>3.8</span></div></div><div class="per-bar"><div class="per-bar-fill per-bar-elite" style="width:92%"></div></div></div>
+    <div class="per-card fade-up"><div class="per-header"><div class="per-name">Ryan</div><div><div class="per-score" style="color:var(--green)">79</div><div class="per-score-lbl">PER</div></div></div><div class="per-breakdown"><div class="per-item"><span>Scoring</span><span>14.1</span></div><div class="per-item"><span>Rebounding</span><span>6.4</span></div><div class="per-item"><span>Blocks</span><span>1.2</span></div><div class="per-item"><span>TOs</span><span>-2.1</span></div></div><div class="per-bar"><div class="per-bar-fill per-bar-good" style="width:79%"></div></div></div>
+    <div class="per-card fade-up"><div class="per-header"><div class="per-name">Jayden</div><div><div class="per-score" style="color:var(--green)">74</div><div class="per-score-lbl">PER</div></div></div><div class="per-breakdown"><div class="per-item"><span>Scoring</span><span>16.2</span></div><div class="per-item"><span>Rebounding</span><span>1.8</span></div><div class="per-item"><span>Steals</span><span>2.8</span></div><div class="per-item"><span>TOs</span><span>-1.8</span></div></div><div class="per-bar"><div class="per-bar-fill per-bar-good" style="width:74%"></div></div></div>
+    <div class="per-card fade-up"><div class="per-header"><div class="per-name">Sunny</div><div><div class="per-score" style="color:var(--green)">71</div><div class="per-score-lbl">PER</div></div></div><div class="per-breakdown"><div class="per-item"><span>Scoring</span><span>7.5</span></div><div class="per-item"><span>Rebounding</span><span>8.5</span></div><div class="per-item"><span>Assists</span><span>6.0</span></div><div class="per-item"><span>TOs</span><span>-4.4</span></div></div><div class="per-bar"><div class="per-bar-fill per-bar-good" style="width:71%"></div></div></div>
+    <div class="per-card fade-up"><div class="per-header"><div class="per-name">Patrick</div><div><div class="per-score" style="color:var(--blue)">61</div><div class="per-score-lbl">PER</div></div></div><div class="per-breakdown"><div class="per-item"><span>Scoring</span><span>13.5</span></div><div class="per-item"><span>Rebounding</span><span>2.4</span></div><div class="per-item"><span>Steals</span><span>2.6</span></div><div class="per-item"><span>TOs</span><span>-0.9</span></div></div><div class="per-bar"><div class="per-bar-fill per-bar-avg" style="width:61%"></div></div></div>
+    <div class="per-card fade-up"><div class="per-header"><div class="per-name">Vasanth</div><div><div class="per-score" style="color:var(--blue)">48</div><div class="per-score-lbl">PER</div></div></div><div class="per-breakdown"><div class="per-item"><span>Scoring</span><span>4.2</span></div><div class="per-item"><span>Rebounding</span><span>4.0</span></div><div class="per-item"><span>Steals</span><span>4.4</span></div><div class="per-item"><span>Shooting</span><span>23% TS</span></div></div><div class="per-bar"><div class="per-bar-fill per-bar-avg" style="width:48%"></div></div></div>
+    <div class="per-card fade-up"><div class="per-header"><div class="per-name">Bryce</div><div><div class="per-score" style="color:var(--muted)">28</div><div class="per-score-lbl">PER</div></div></div><div class="per-breakdown"><div class="per-item"><span>Scoring</span><span>0.5</span></div><div class="per-item"><span>Rebounding</span><span>3.4</span></div><div class="per-item"><span>Assists</span><span>1.7</span></div><div class="per-item"><span>Shooting</span><span>6% TS</span></div></div><div class="per-bar"><div class="per-bar-fill per-bar-dev" style="width:28%"></div></div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="stats">
+  <div class="section-header">
+    <h2 class="section-title">Team Stats</h2>
+    <span class="section-tag">Click headers to sort</span>
+  </div>
+  <div class="table-controls">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('per-game',this)">Per Game</button>
+      <button class="tab" onclick="switchTab('totals',this)">Totals</button>
+      <button class="tab" onclick="switchTab('advanced',this)">Advanced</button>
+    </div>
+    <input class="search-box" type="text" placeholder="🔍 Search player..." oninput="filterTable(this.value)" id="search-input">
+  </div>
+
+  <div class="tab-content active" id="per-game">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;font-family:'DM Mono',monospace;margin-bottom:4px;">Points For</div><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--green);line-height:1;">46.3</div><div style="font-size:11px;color:var(--muted);">per game · 555 total</div></div></div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;font-family:'DM Mono',monospace;margin-bottom:4px;">Points Against</div><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--red);line-height:1;">37.6</div><div style="font-size:11px;color:var(--muted);">per game · 451 total</div></div></div>
+      <div style="background:var(--card);border:1px solid var(--gold2);border-radius:10px;padding:16px 20px;">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;font-family:'DM Mono',monospace;margin-bottom:4px;">Point Differential</div><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);line-height:1;">+8.7</div><div style="font-size:11px;color:var(--muted);">per game · +104 total</div></div>
+    </div>
+    <div class="table-wrap">
+      <table id="tbl-per-game">
+        <thead><tr>
+          <th onclick="sortTable('tbl-per-game',0,true)">Player</th>
+          <th onclick="sortTable('tbl-per-game',1)">GP</th>
+          <th onclick="sortTable('tbl-per-game',2)">PPG</th>
+          <th onclick="sortTable('tbl-per-game',3)">RPG</th>
+          <th onclick="sortTable('tbl-per-game',4)">APG</th>
+          <th onclick="sortTable('tbl-per-game',5)">SPG</th>
+          <th onclick="sortTable('tbl-per-game',6)">BPG</th>
+          <th onclick="sortTable('tbl-per-game',7)">FG%</th>
+          <th onclick="sortTable('tbl-per-game',8)">3PT%</th>
+          <th onclick="sortTable('tbl-per-game',9)">FT%</th>
+          <th onclick="sortTable('tbl-per-game',10)">TOPG</th>
+          <th onclick="sortTable('tbl-per-game',11)">+/-</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Andrew</td><td class="gp">6</td><td class="highlight">15.0</td><td>4.8</td><td>3.0</td><td>0.2</td><td>0.0</td><td>40%</td><td>33%</td><td>38%</td><td>1.5</td><td style="color:var(--green)">+8.7</td></tr>
+          <tr><td>Jayden</td><td class="gp">5</td><td class="highlight">10.8</td><td>1.8</td><td>2.2</td><td>1.4</td><td>0.0</td><td>32%</td><td>21%</td><td>43%</td><td>1.2</td><td style="color:var(--green)">+9.4</td></tr>
+          <tr><td>Patrick</td><td class="gp">8</td><td class="highlight">9.0</td><td>2.4</td><td>0.8</td><td>1.3</td><td>0.0</td><td>35%</td><td>22%</td><td>50%</td><td>0.6</td><td style="color:var(--green)">+7.6</td></tr>
+          <tr><td>Ryan</td><td class="gp">5</td><td class="highlight">9.4</td><td>6.4</td><td>0.6</td><td>0.2</td><td>0.6</td><td>40%</td><td>26%</td><td>50%</td><td>1.4</td><td style="color:var(--green)">+4.6</td></tr>
+          <tr><td>Sunny</td><td class="gp">8</td><td class="highlight">5.0</td><td>8.5</td><td>5.0</td><td>1.3</td><td>0.1</td><td>33%</td><td>7%</td><td>39%</td><td>2.9</td><td style="color:var(--green)">+7.6</td></tr>
+          <tr><td>Kade</td><td class="gp">7</td><td class="highlight">4.0</td><td>12.4</td><td>3.0</td><td>0.7</td><td>1.9</td><td>34%</td><td>36%</td><td>50%</td><td>1.0</td><td style="color:var(--green)">+12.9</td></tr>
+          <tr><td>Vasanth</td><td class="gp">5</td><td class="highlight">2.8</td><td>4.0</td><td>1.0</td><td>2.2</td><td>0.2</td><td>21%</td><td>7%</td><td>25%</td><td>1.0</td><td style="color:var(--green)">+7.2</td></tr>
+          <tr><td>Bryce</td><td class="gp">7</td><td class="highlight">0.3</td><td>3.4</td><td>1.4</td><td>0.3</td><td>0.0</td><td>6%</td><td>0%</td><td>0%</td><td>0.6</td><td style="color:var(--muted)">0.0</td></tr>
+          <tr><td>Zach</td><td class="gp">1</td><td class="highlight">22.0</td><td>1.0</td><td>1.0</td><td>2.0</td><td>0.0</td><td>56%</td><td>25%</td><td>—</td><td>0.0</td><td style="color:var(--green)">+29.0</td></tr>
+          <tr><td>Max</td><td class="gp">1</td><td class="highlight">8.0</td><td>6.0</td><td>4.0</td><td>1.0</td><td>0.0</td><td>57%</td><td>—</td><td>—</td><td>1.0</td><td style="color:var(--green)">+36.0</td></tr>
+          <tr><td>James</td><td class="gp">1</td><td class="highlight">7.0</td><td>2.0</td><td>3.0</td><td>3.0</td><td>0.0</td><td>33%</td><td>0%</td><td>50%</td><td>1.0</td><td style="color:var(--green)">+7.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tab-content" id="totals">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;font-family:'DM Mono',monospace;margin-bottom:4px;">Points For</div><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--green);line-height:1;">555</div><div style="font-size:11px;color:var(--muted);">total · 46.3 per game</div></div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;font-family:'DM Mono',monospace;margin-bottom:4px;">Points Against</div><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--red);line-height:1;">451</div><div style="font-size:11px;color:var(--muted);">total · 37.6 per game</div></div>
+      <div style="background:var(--card);border:1px solid var(--gold2);border-radius:10px;padding:16px 20px;">
+        <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em;font-family:'DM Mono',monospace;margin-bottom:4px;">Point Differential</div><div style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold);line-height:1;">+104</div><div style="font-size:11px;color:var(--muted);">total · +8.7 per game</div></div>
+    </div>
+    <div class="table-wrap">
+      <table id="tbl-totals">
+        <thead><tr>
+          <th onclick="sortTable('tbl-totals',0,true)">Player</th>
+          <th onclick="sortTable('tbl-totals',1)">GP</th>
+          <th onclick="sortTable('tbl-totals',2)">PTS</th>
+          <th onclick="sortTable('tbl-totals',3)">REB</th>
+          <th onclick="sortTable('tbl-totals',4)">AST</th>
+          <th onclick="sortTable('tbl-totals',5)">STL</th>
+          <th onclick="sortTable('tbl-totals',6)">BLK</th>
+          <th onclick="sortTable('tbl-totals',7)">FGM-A</th>
+          <th onclick="sortTable('tbl-totals',8)">3PM-A</th>
+          <th onclick="sortTable('tbl-totals',9)">FTM-A</th>
+          <th onclick="sortTable('tbl-totals',10)">TO</th>
+          <th onclick="sortTable('tbl-totals',11)">+/-</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Andrew</td><td class="gp">6</td><td class="highlight">90</td><td>29</td><td>18</td><td>1</td><td>0</td><td>35-87</td><td>15-46</td><td>5-13</td><td>9</td><td style="color:var(--green)">+52</td></tr>
+          <tr><td>Jayden</td><td class="gp">5</td><td class="highlight">54</td><td>9</td><td>11</td><td>7</td><td>0</td><td>21-66</td><td>9-42</td><td>3-7</td><td>6</td><td style="color:var(--green)">+47</td></tr>
+          <tr><td>Patrick</td><td class="gp">8</td><td class="highlight">72</td><td>19</td><td>6</td><td>10</td><td>0</td><td>28-81</td><td>12-55</td><td>4-8</td><td>5</td><td style="color:var(--green)">+61</td></tr>
+          <tr><td>Ryan</td><td class="gp">5</td><td class="highlight">47</td><td>32</td><td>3</td><td>1</td><td>3</td><td>19-48</td><td>7-27</td><td>2-4</td><td>7</td><td style="color:var(--green)">+23</td></tr>
+          <tr><td>Sunny</td><td class="gp">8</td><td class="highlight">40</td><td>68</td><td>40</td><td>10</td><td>1</td><td>16-49</td><td>1-14</td><td>7-18</td><td>23</td><td style="color:var(--green)">+61</td></tr>
+          <tr><td>Kade</td><td class="gp">7</td><td class="highlight">28</td><td>87</td><td>21</td><td>5</td><td>13</td><td>11-32</td><td>5-14</td><td>1-2</td><td>7</td><td style="color:var(--green)">+90</td></tr>
+          <tr><td>Vasanth</td><td class="gp">5</td><td class="highlight">14</td><td>20</td><td>5</td><td>11</td><td>1</td><td>6-29</td><td>1-14</td><td>1-4</td><td>5</td><td style="color:var(--green)">+36</td></tr>
+          <tr><td>Bryce</td><td class="gp">7</td><td class="highlight">2</td><td>24</td><td>10</td><td>2</td><td>0</td><td>1-16</td><td>0-7</td><td>0-0</td><td>4</td><td style="color:var(--muted)">0</td></tr>
+          <tr><td>Zach</td><td class="gp">1</td><td class="highlight">22</td><td>1</td><td>1</td><td>2</td><td>0</td><td>10-18</td><td>2-8</td><td>0-0</td><td>0</td><td style="color:var(--green)">+29</td></tr>
+          <tr><td>Max</td><td class="gp">1</td><td class="highlight">8</td><td>6</td><td>4</td><td>1</td><td>0</td><td>4-7</td><td>0-0</td><td>0-0</td><td>1</td><td style="color:var(--green)">+36</td></tr>
+          <tr><td>James</td><td class="gp">1</td><td class="highlight">7</td><td>2</td><td>3</td><td>3</td><td>0</td><td>3-9</td><td>0-1</td><td>1-2</td><td>1</td><td style="color:var(--green)">+7</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tab-content" id="advanced">
+    <div class="table-wrap">
+      <table id="tbl-advanced">
+        <thead><tr>
+          <th onclick="sortTable('tbl-advanced',0,true)">Player</th>
+          <th onclick="sortTable('tbl-advanced',1)">GP</th>
+          <th onclick="sortTable('tbl-advanced',2)">TS%</th>
+          <th onclick="sortTable('tbl-advanced',3)">eFG%</th>
+          <th onclick="sortTable('tbl-advanced',4)">USG%</th>
+          <th onclick="sortTable('tbl-advanced',5)">AST/TO</th>
+          <th onclick="sortTable('tbl-advanced',6)">PER</th>
+          <th onclick="sortTable('tbl-advanced',7)">FGA</th>
+          <th onclick="sortTable('tbl-advanced',8)">TOV</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Andrew</td><td class="gp">6</td><td class="highlight">49%</td><td>49%</td><td>21.7%</td><td>2.0</td><td>100</td><td>87</td><td>9</td></tr>
+          <tr><td>Jayden</td><td class="gp">5</td><td class="highlight">39%</td><td>39%</td><td>16.3%</td><td>1.8</td><td>74</td><td>66</td><td>6</td></tr>
+          <tr><td>Patrick</td><td class="gp">8</td><td class="highlight">43%</td><td>42%</td><td>19.5%</td><td>1.2</td><td>61</td><td>81</td><td>5</td></tr>
+          <tr><td>Ryan</td><td class="gp">5</td><td class="highlight">47%</td><td>47%</td><td>12.4%</td><td>0.4</td><td>79</td><td>48</td><td>7</td></tr>
+          <tr><td>Sunny</td><td class="gp">8</td><td class="highlight">35%</td><td>34%</td><td>16.3%</td><td>1.7</td><td>71</td><td>49</td><td>23</td></tr>
+          <tr><td>Kade</td><td class="gp">7</td><td class="highlight">43%</td><td>42%</td><td>8.8%</td><td>3.0</td><td>92</td><td>32</td><td>7</td></tr>
+          <tr><td>Vasanth</td><td class="gp">5</td><td class="highlight">23%</td><td>22%</td><td>7.7%</td><td>1.0</td><td>48</td><td>29</td><td>5</td></tr>
+          <tr><td>Bryce</td><td class="gp">7</td><td class="highlight">6%</td><td>6%</td><td>4.5%</td><td>2.5</td><td>28</td><td>16</td><td>4</td></tr>
+          <tr><td>Zach</td><td class="gp">1</td><td class="highlight">61%</td><td>61%</td><td>4.1%</td><td>—</td><td>—</td><td>18</td><td>0</td></tr>
+          <tr><td>Max</td><td class="gp">1</td><td class="highlight">57%</td><td>57%</td><td>1.8%</td><td>4.0</td><td>—</td><td>7</td><td>1</td></tr>
+          <tr><td>James</td><td class="gp">1</td><td class="highlight">35%</td><td>33%</td><td>2.3%</td><td>3.0</td><td>—</td><td>9</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="roster">
+  <div class="section-header">
+    <h2 class="section-title">Roster</h2>
+    <span class="section-tag">Click card to download PNG</span>
+  </div>
+  <div class="cards-grid" id="cards-grid">
+    </div>
+</section>
+
+<div id="stat-card-render"></div>
+
+<div style="border-top:1px solid var(--border)">
+  <footer>
+    <div class="footer-logo">STT CUZZO</div>
+    <div>Winter 2025–26 · Lidcombe, NSW</div>
+    <div>Powered by GameChanger</div>
+  </footer>
+</div>
+
+<script>
+// ── PROGRESS BAR ──
+window.addEventListener('scroll',()=>{
+  const el=document.documentElement;
+  const pct=(el.scrollTop/(el.scrollHeight-el.clientHeight))*100;
+  document.getElementById('progress-bar').style.width=pct+'%';
+});
+
+// ── HAMBURGER ──
+function toggleMenu(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+
+// ── GAME DATA ──
+const games={
+  g1:{title:'vs Brickhaus',sub:'Thursday, December 4, 2025',result:'W',score:'56 – 37',halves:'H1: 36–19 | H2: 20–18',potg:'A King',
+    rows:[
+      {p:'A King',pts:22,reb:8,ast:4,stl:0,blk:0,fg:'8-18',tpt:'4-7',ft:'2-4',to:1,pm:'+12',potg:true},
+      {p:'J Chan',pts:10,reb:1,ast:3,stl:1,blk:0,fg:'4-14',tpt:'2-9',ft:'0-0',to:2,pm:'+15'},
+      {p:'P Won',pts:11,reb:3,ast:1,stl:3,blk:0,fg:'5-11',tpt:'1-6',ft:'0-0',to:1,pm:'+13'},
+      {p:'S Ruan',pts:9,reb:16,ast:6,stl:1,blk:0,fg:'4-9',tpt:'0-3',ft:'1-1',to:6,pm:'+19'},
+      {p:'K HJ',pts:4,reb:14,ast:3,stl:1,blk:0,fg:'2-5',tpt:'0-1',ft:'0-0',to:1,pm:'+23'},
+      {p:'B Lee',pts:0,reb:5,ast:2,stl:0,blk:0,fg:'0-3',tpt:'0-1',ft:'0-0',to:1,pm:'+13'},
+    ]},
+  g2:{title:'vs BCV',sub:'Thursday, December 11, 2025',result:'W',score:'59 – 52',halves:'H1: 28–23 | H2: 31–29',potg:'A King',
+    rows:[
+      {p:'A King',pts:26,reb:4,ast:4,stl:0,blk:0,fg:'9-17',tpt:'6-12',ft:'2-7',to:2,pm:'+13',potg:true},
+      {p:'P Won',pts:14,reb:1,ast:1,stl:3,blk:0,fg:'5-12',tpt:'2-7',ft:'2-4',to:0,pm:'0'},
+      {p:'R Michel',pts:12,reb:10,ast:1,stl:0,blk:1,fg:'5-11',tpt:'2-7',ft:'0-2',to:3,pm:'+5'},
+      {p:'S Ruan',pts:3,reb:8,ast:10,stl:1,blk:0,fg:'1-3',tpt:'0-0',ft:'1-4',to:4,pm:'+7'},
+      {p:'V Kumar',pts:4,reb:8,ast:3,stl:5,blk:0,fg:'2-8',tpt:'0-4',ft:'0-0',to:2,pm:'+6'},
+      {p:'B Lee',pts:0,reb:5,ast:1,stl:0,blk:0,fg:'0-3',tpt:'0-1',ft:'0-0',to:1,pm:'+1'},
+    ]},
+  g3:{title:'vs Tingus Pingus 1.0',sub:'Thursday, January 29, 2026',result:'L',score:'41 – 45',halves:'H1: 18–23 | H2: 23–22',potg:'J Chan',
+    rows:[
+      {p:'J Chan',pts:14,reb:4,ast:2,stl:1,blk:0,fg:'5-17',tpt:'2-10',ft:'2-2',to:1,pm:'+5',potg:true},
+      {p:'S Ruan',pts:8,reb:12,ast:6,stl:1,blk:0,fg:'3-10',tpt:'1-5',ft:'1-4',to:4,pm:'-6'},
+      {p:'A King',pts:11,reb:1,ast:1,stl:0,blk:0,fg:'5-16',tpt:'1-9',ft:'0-0',to:0,pm:'-8'},
+      {p:'K HJ',pts:3,reb:11,ast:2,stl:0,blk:0,fg:'1-4',tpt:'1-1',ft:'0-0',to:1,pm:'-6'},
+      {p:'P Won',pts:3,reb:0,ast:1,stl:1,blk:0,fg:'1-10',tpt:'1-8',ft:'0-0',to:0,pm:'-6'},
+      {p:'V Kumar',pts:2,reb:5,ast:0,stl:2,blk:0,fg:'1-6',tpt:'0-3',ft:'0-0',to:1,pm:'+1'},
+      {p:'B Lee',pts:0,reb:1,ast:2,stl:0,blk:0,fg:'0-2',tpt:'0-1',ft:'0-0',to:0,pm:'0'},
+    ]},
+  g4:{title:'vs Nebula PC',sub:'Thursday, February 5, 2026',result:'W',score:'32 – 23',halves:'H1: 14–11 | H2: 18–12',potg:'K HJ',
+    rows:[
+      {p:'K HJ',pts:2,reb:11,ast:4,stl:2,blk:3,fg:'1-4',tpt:'0-2',ft:'0-0',to:1,pm:'+15',potg:true},
+      {p:'R Michel',pts:10,reb:5,ast:0,stl:0,blk:1,fg:'4-7',tpt:'2-4',ft:'0-0',to:1,pm:'+3'},
+      {p:'J Chan',pts:6,reb:0,ast:1,stl:0,blk:0,fg:'2-7',tpt:'1-5',ft:'1-4',to:0,pm:'+14'},
+      {p:'P Won',pts:5,reb:5,ast:0,stl:0,blk:0,fg:'2-12',tpt:'0-8',ft:'1-2',to:1,pm:'+10'},
+      {p:'A King',pts:7,reb:4,ast:1,stl:0,blk:0,fg:'3-13',tpt:'0-6',ft:'1-2',to:2,pm:'-2'},
+      {p:'S Ruan',pts:0,reb:9,ast:1,stl:0,blk:0,fg:'0-5',tpt:'0-1',ft:'0-2',to:2,pm:'+4'},
+      {p:'B Lee',pts:2,reb:5,ast:2,stl:0,blk:0,fg:'1-2',tpt:'0-1',ft:'0-0',to:0,pm:'+1'},
+    ]},
+  g5:{title:'vs Trial Team 4',sub:'Thursday, February 12, 2026',result:'W',score:'36 – 34',halves:'Full game: 36–34',potg:'S Ruan',
+    rows:[
+      {p:'S Ruan',pts:6,reb:1,ast:2,stl:4,blk:0,fg:'2-4',tpt:'0-1',ft:'2-4',to:4,pm:'+6',potg:true},
+      {p:'R Michel',pts:9,reb:7,ast:1,stl:0,blk:1,fg:'3-13',tpt:'1-5',ft:'2-2',to:0,pm:'-4'},
+      {p:'P Won',pts:7,reb:1,ast:1,stl:0,blk:0,fg:'3-10',tpt:'0-7',ft:'1-2',to:2,pm:'+7'},
+      {p:'James',pts:7,reb:2,ast:3,stl:3,blk:0,fg:'3-9',tpt:'0-1',ft:'1-2',to:1,pm:'+7'},
+      {p:'K HJ',pts:5,reb:14,ast:2,stl:2,blk:2,fg:'2-7',tpt:'1-4',ft:'0-1',to:2,pm:'+2'},
+      {p:'V Kumar',pts:2,reb:0,ast:0,stl:3,blk:0,fg:'1-6',tpt:'0-3',ft:'0-0',to:0,pm:'0'},
+      {p:'B Lee',pts:0,reb:3,ast:1,stl:1,blk:0,fg:'0-3',tpt:'0-1',ft:'0-0',to:2,pm:'-8'},
+    ]},
+  g6:{title:'vs Gracepoint',sub:'Thursday, February 19, 2026',result:'W',score:'43 – 20',halves:'H1: 14–10 | H2: 29–10',potg:'J Chan',
+    rows:[
+      {p:'J Chan',pts:17,reb:2,ast:2,stl:1,blk:0,fg:'7-13',tpt:'3-8',ft:'0-0',to:1,pm:'+18',potg:true},
+      {p:'R Michel',pts:9,reb:8,ast:0,stl:1,blk:0,fg:'4-12',tpt:'1-8',ft:'0-0',to:2,pm:'+13'},
+      {p:'P Won',pts:8,reb:0,ast:1,stl:1,blk:0,fg:'3-9',tpt:'2-7',ft:'0-0',to:0,pm:'+19'},
+      {p:'S Ruan',pts:4,reb:9,ast:5,stl:1,blk:0,fg:'2-6',tpt:'0-1',ft:'0-0',to:1,pm:'+14'},
+      {p:'K HJ',pts:3,reb:6,ast:3,stl:0,blk:2,fg:'1-4',tpt:'1-2',ft:'0-0',to:1,pm:'+23'},
+      {p:'V Kumar',pts:2,reb:3,ast:2,stl:1,blk:1,fg:'1-4',tpt:'0-2',ft:'0-2',to:0,pm:'+24'},
+      {p:'B Lee',pts:0,reb:4,ast:2,stl:0,blk:0,fg:'0-1',tpt:'0-1',ft:'0-0',to:0,pm:'+4'},
+    ]},
+  g7:{title:'vs QDWP',sub:'Thursday, February 26, 2026',result:'W',score:'76 – 33',halves:'Q1: 7–0 | Q2: 44–16 | Q3: 25–17',potg:'P Won',
+    rows:[
+      {p:'P Won',pts:20,reb:7,ast:1,stl:2,blk:0,fg:'7-11',tpt:'6-8',ft:'0-0',to:0,pm:'+43',potg:true},
+      {p:'Zach',pts:22,reb:1,ast:1,stl:2,blk:0,fg:'10-18',tpt:'2-8',ft:'0-0',to:0,pm:'+29'},
+      {p:'A King',pts:10,reb:8,ast:6,stl:1,blk:0,fg:'4-7',tpt:'2-3',ft:'0-0',to:1,pm:'+37'},
+      {p:'K HJ',pts:5,reb:16,ast:5,stl:0,blk:2,fg:'2-3',tpt:'1-2',ft:'0-0',to:0,pm:'+43'},
+      {p:'M Luo',pts:8,reb:6,ast:4,stl:1,blk:0,fg:'4-7',tpt:'0-0',ft:'0-0',to:1,pm:'+36'},
+      {p:'S Ruan',pts:4,reb:8,ast:8,stl:1,blk:0,fg:'2-6',tpt:'0-3',ft:'0-0',to:1,pm:'+21'},
+      {p:'R Michel',pts:7,reb:2,ast:1,stl:0,blk:0,fg:'3-5',tpt:'1-3',ft:'0-0',to:1,pm:'+6'},
+    ]},
+  g8:{title:'vs Bits n Pieces',sub:'Thursday, March 12, 2026',result:'L',score:'41 – 51',halves:'H1: 25–20 | H2: 16–31',potg:'K HJ',
+    rows:[
+      {p:'K HJ',pts:6,reb:15,ast:2,stl:0,blk:4,fg:'2-5',tpt:'1-2',ft:'1-1',to:1,pm:'-10',potg:true},
+      {p:'A King',pts:14,reb:4,ast:2,stl:0,blk:0,fg:'6-16',tpt:'2-9',ft:'0-0',to:3,pm:'0'},
+      {p:'J Chan',pts:7,reb:2,ast:3,stl:4,blk:0,fg:'3-15',tpt:'1-10',ft:'0-1',to:2,pm:'-5'},
+      {p:'S Ruan',pts:6,reb:5,ast:2,stl:1,blk:1,fg:'2-6',tpt:'0-0',ft:'2-3',to:1,pm:'-4'},
+      {p:'V Kumar',pts:4,reb:4,ast:0,stl:0,blk:0,fg:'1-5',tpt:'1-2',ft:'1-2',to:2,pm:'+5'},
+      {p:'P Won',pts:4,reb:2,ast:0,stl:0,blk:0,fg:'2-6',tpt:'0-4',ft:'0-0',to:1,pm:'-25'},
+      {p:'B Lee',pts:0,reb:1,ast:0,stl:1,blk:0,fg:'0-2',tpt:'0-1',ft:'0-0',to:0,pm:'-11'},
+    ]},
+  g9:{title:'vs Brickhaus',sub:'Thursday, March 19, 2026',result:'L',score:'33 – 45',halves:'Full game: 33–45',potg:'None', rows:[]},
+  g10:{title:'vs Back Court Violators',sub:'Thursday, March 26, 2026',result:'W',score:'62 – 20',halves:'Full game: 62–20',potg:'None', rows:[]},
+  g11:{title:'vs Trial Team 4',sub:'Thursday, April 9, 2026',result:'L',score:'37 – 49',halves:'Full game: 37–49',potg:'None', rows:[]},
+  g12:{title:'vs QDWP (Semi-Final)',sub:'Thursday, April 16, 2026',result:'L',score:'39 – 42',halves:'Full game: 39–42',potg:'None', rows:[]}
+};
+
+function openModal(id){
+  const g=games[id];
+  document.getElementById('modal-title').textContent=g.title;
+  document.getElementById('modal-sub').textContent=g.sub;
+  const sc=document.getElementById('modal-score');
+  const [our,opp]=g.score.split(' – ');
+  sc.innerHTML=g.result==='W'?`<span class="w">${our}</span> – ${opp}`:`<span class="l">${our}</span> – ${opp}`;
+  document.getElementById('modal-halves').textContent=g.halves;
+  const tbody=document.getElementById('modal-tbody');
+  
+  if (g.rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:20px;">No box score recorded for this game.</td></tr>`;
+  } else {
+    tbody.innerHTML=g.rows.map(r=>`
+      <tr class="${r.potg?'potg-row':''}">
+        <td>${r.p}</td><td>${r.pts}</td><td>${r.reb}</td><td>${r.ast}</td><td>${r.stl}</td><td>${r.blk}</td>
+        <td>${r.fg}</td><td>${r.tpt}</td><td>${r.ft}</td><td>${r.to}</td>
+        <td style="color:${r.pm&&r.pm.startsWith('+')?'var(--green)':r.pm&&r.pm.startsWith('-')?'var(--red)':'var(--muted)'}">${r.pm}</td>
+      </tr>`).join('');
+  }
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(e){if(e.target===document.getElementById('modal-overlay'))closeModalBtn();}
+function closeModalBtn(){document.getElementById('modal-overlay').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalBtn();});
+
+// ── TABS ──
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('search-input').value='';
+  filterTable('');
+}
+
+// ── SORT TABLE ──
+let sortState={};
+function sortTable(id,col,isText=false){
+  const tbl=document.getElementById(id);
+  const tbody=tbl.querySelector('tbody');
+  const rows=Array.from(tbody.querySelectorAll('tr'));
+  const key=id+'-'+col;
+  const asc=sortState[key]!==true;
+  sortState[key]=asc;
+  tbl.querySelectorAll('th').forEach((th,i)=>{
+    th.classList.remove('sort-asc','sort-desc');
+    if(i===col)th.classList.add(asc?'sort-asc':'sort-desc');
+  });
+  rows.sort((a,b)=>{
+    const av=a.cells[col]?.textContent.trim().replace('%','').replace('—','0')||'';
+    const bv=b.cells[col]?.textContent.trim().replace('%','').replace('—','0')||'';
+    if(isText)return asc?av.localeCompare(bv):bv.localeCompare(av);
+    const an=parseFloat(av)||0,bn=parseFloat(bv)||0;
+    return asc?an-bn:bn-an;
+  });
+  rows.forEach(r=>tbody.appendChild(r));
+}
+
+// ── SEARCH/FILTER ──
+function filterTable(val){
+  const v=val.toLowerCase();
+  const active=document.querySelector('.tab-content.active');
+  if(!active)return;
+  active.querySelectorAll('tbody tr').forEach(tr=>{
+    const name=tr.cells[0]?.textContent.toLowerCase()||'';
+    tr.style.display=name.includes(v)?'':'none';
+  });
+}
+
+// ── PLAYER CARDS ──
+const players=[
+  {name:'Andrew',init:'AK',pos:'Guard',gp:6,ppg:15.0,rpg:4.8,apg:3.0,ts:49,badge:'SCORER',badgeClass:'rating-elite'},
+  {name:'Jayden',init:'JC',pos:'Guard',gp:5,ppg:10.8,rpg:1.8,apg:2.2,ts:39,badge:'2-WAY',badgeClass:'rating-good'},
+  {name:'Patrick',init:'PW',pos:'Wing',gp:8,ppg:9.0,rpg:2.4,apg:0.8,ts:43,badge:'RELIABLE',badgeClass:'rating-good'},
+  {name:'Ryan',init:'RM',pos:'Forward',gp:5,ppg:9.4,rpg:6.4,apg:0.6,ts:47,badge:'REBOUNDER',badgeClass:'rating-good'},
+  {name:'Sunny',init:'SR',pos:'Point',gp:8,ppg:5.0,rpg:8.5,apg:5.0,ts:35,badge:'PLAYMAKER',badgeClass:'rating-good'},
+  {name:'Kade',init:'KH',pos:'Center',gp:7,ppg:4.0,rpg:12.4,apg:3.0,ts:43,badge:'ANCHOR',badgeClass:'rating-elite'},
+  {name:'Vasanth',init:'VK',pos:'Guard',gp:5,ppg:2.8,rpg:4.0,apg:1.0,ts:23,badge:'DEFENDER',badgeClass:'rating-avg'},
+  {name:'Bryce',init:'BL',pos:'Guard',gp:7,ppg:0.3,rpg:3.4,apg:1.4,ts:6,badge:'ENERGY',badgeClass:'rating-dev'},
+  {name:'Zach',init:'ZO',pos:'Guard',gp:1,ppg:22.0,rpg:1.0,apg:1.0,ts:61,badge:'EFFICIENT',badgeClass:'rating-elite'},
+  {name:'Max',init:'ML',pos:'Forward',gp:1,ppg:8.0,rpg:6.0,apg:4.0,ts:57,badge:'EFFICIENT',badgeClass:'rating-elite'},
+  {name:'James',init:'JL',pos:'Guard',gp:1,ppg:7.0,rpg:2.0,apg:3.0,ts:35,badge:'VERSATILE',badgeClass:'rating-avg'},
+];
+
+const grid=document.getElementById('cards-grid');
+players.forEach((p,i)=>{
+  const card=document.createElement('div');
+  card.className='player-card fade-up';
+  card.innerHTML=`
+    <div class="player-number">${i+1}</div>
+    <div class="player-avatar">${p.init}</div>
+    <div class="player-card-name">${p.name}</div>
+    <div class="player-card-pos">${p.pos} · ${p.gp} GP</div>
+    <span class="rating-badge ${p.badgeClass}">${p.badge}</span>
+    <div class="player-card-stats">
+      <div><div class="pcs-val">${p.ppg}</div><div class="pcs-lbl">PPG</div></div>
+      <div><div class="pcs-val">${p.rpg}</div><div class="pcs-lbl">RPG</div></div>
+      <div><div class="pcs-val">${p.apg}</div><div class="pcs-lbl">APG</div></div>
+    </div>
+    <div class="ts-bar-wrap"><div class="ts-bar" style="width:${p.ts}%"></div></div>
+    <div class="ts-label"><span>TS%</span><span>${p.ts}%</span></div>
+    <button class="share-btn" onclick="downloadCard(event,'${p.name}','${p.init}','${p.pos}',${p.gp},${p.ppg},${p.rpg},${p.apg},${p.ts},'${p.badge}')">⬇ Download Card</button>
+  `;
+  grid.appendChild(card);
+});
+
+// ── DOWNLOAD STAT CARD AS PNG ──
+function downloadCard(e,name,init,pos,gp,ppg,rpg,apg,ts,badge){
+  e.stopPropagation();
+  const render=document.getElementById('stat-card-render');
+  render.innerHTML=`
+    <div class="sc-team">STT CUZZO · WINTER 2025–26</div>
+    <div class="sc-avatar">${init}</div>
+    <div class="sc-name">${name}</div>
+    <div class="sc-pos">${pos} · ${gp} Games Played</div>
+    <div class="sc-stats">
+      <div class="sc-stat"><div class="sc-val">${ppg}</div><div class="sc-lbl">PPG</div></div>
+      <div class="sc-stat"><div class="sc-val">${rpg}</div><div class="sc-lbl">RPG</div></div>
+      <div class="sc-stat"><div class="sc-val">${apg}</div><div class="sc-lbl">APG</div></div>
+    </div>
+    <div class="sc-bar-section">
+      <div class="sc-bar-label">
